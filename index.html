@@ -125,6 +125,7 @@ function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.to
 function renderTimes(){$("times").innerHTML=[30,60,90,120].map(t=>`<button class="pill" data-t="${t}" aria-pressed="${t===secs}">${t}s</button>`).join("")}
 function renderBest(){const b=store.get("fh_best",null);$("best").textContent=b?`Best round: ${b.s} correct in ${esc(b.d)}`:""}
 const card=(d,i)=>`<button class="deck${d.alt?" alt":""}" data-i="${i}"><span class="big">${esc(d.n)}</span><small>${esc(d.d)}${d.custom?"":" · "+d.w.length+" cards"}</small></button>`;
+$("decks").innerHTML=DECKS.map(card).join("");
 renderTimes();renderBest();
 
 $("times").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;secs=+b.dataset.t;store.set("fh_secs",secs);renderTimes()});
